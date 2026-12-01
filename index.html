@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CofTeaHon | Coffee, Tea & Bread</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">☕ CofTeaHon</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="header-buttons">
+    <button class="history-button" onclick="showHistory()">
+      📋 History
+    </button>
+
+    <button class="admin-button" onclick="openAdminLogin()">
+      ⚙️ Admin
+    </button>
+
+    <button class="cart-button" onclick="toggleCart(true)">
+      🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p>WELCOME TO COFTEAHON</p>
+      <h1>Your Daily Cup of <span>Happiness</span></h1>
+      <p>
+        Freshly brewed coffee, refreshing tea, and delicious
+        bread made to brighten your day.
+      </p>
+      <a href="#menu" class="btn">Explore Our Menu ☕</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Why Choose CofTeaHon?</h2>
+      <p>Good food, good drinks, and good moments.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="emoji">☕</div>
+        <h3>Fresh Coffee</h3>
+        <p>Enjoy rich, comforting coffee.</p>
+      </div>
+
+      <div class="feature">
+        <div class="emoji">🍵</div>
+        <h3>Refreshing Tea</h3>
+        <p>Discover delicious and refreshing tea.</p>
+      </div>
+
+      <div class="feature">
+        <div class="emoji">🥐</div>
+        <h3>Fresh Bread</h3>
+        <p>Enjoy freshly baked treats.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="section-title">
+      <h2>Our Delicious Menu</h2>
+      <p>Find your new favorite at CofTeaHon.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active"
+        onclick="filterMenu('All', this)">All</button>
+
+      <button class="filter-btn"
+        onclick="filterMenu('Coffee', this)">☕ Coffee</button>
+
+      <button class="filter-btn"
+        onclick="filterMenu('Tea', this)">🍵 Tea</button>
+
+      <button class="filter-btn"
+        onclick="filterMenu('Bread', this)">🥐 Bread</button>
+    </div>
+
+    <div class="products" id="products"></div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <img
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+        alt="Coffee and cafe table">
+
+      <div>
+        <h2>Our Story</h2>
+        <p>
+          Welcome to <strong>CofTeaHon</strong>, your cozy place
+          for coffee, tea, and bread.
+        </p>
+        <p>
+          We believe life's simple moments become special
+          with a delicious drink and a freshly baked treat.
+        </p>
+        <p>
+          Our mission is to make every visit warm,
+          relaxing, and memorable.
+        </p>
+        <a href="#menu" class="btn">Discover Our Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer">
+    <h2>A Little Happiness in Every Cup!</h2>
+    <p>Visit our menu and find something delicious today.</p>
+    <a href="#menu" class="btn">Order Your Favorites</a>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>We would love to hear from you!</p>
+    </div>
+
+    <div class="contact-container">
+      <form id="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Write your message here..." required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="logo">☕ CofTeaHon</div>
+  <p>Coffee • Tea • Bread</p>
+  <p>Making every sip and bite special.</p>
+  <p>© <span id="year"></span> CofTeaHon. All rights reserved.</p>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="overlay" id="overlay"
+  onclick="toggleCart(false)"></div>
+
+<!-- SHOPPING CART -->
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-heading">
+    <h2>🛒 Your Cart</h2>
+    <button class="close-btn" onclick="toggleCart(false)">×</button>
+  </div>
+
+  <div id="cart-items"></div>
+
+  <div class="cart-total">
+    Total: ₱<span id="cart-total">0.00</span>
+  </div>
+
+  <button class="btn checkout" onclick="checkout()">
+    Proceed to Checkout
+  </button>
+</aside>
+
+<!-- ORDER HISTORY -->
+<div class="history-overlay" id="history-overlay">
+  <div class="history-panel">
+
+    <div class="cart-heading">
+      <h2>📋 Order History</h2>
+      <button class="close-btn" onclick="closeHistory()">×</button>
+    </div>
+
+    <div class="history-summary">
+      <div>
+        <h3 id="total-orders">0</h3>
+        <p>Total Orders</p>
+      </div>
+
+      <div>
+        <h3 id="total-sales">₱0.00</h3>
+        <p>Total Sales</p>
+      </div>
+    </div>
+
+    <div id="history-list"></div>
+
+    <button class="clear-history" onclick="clearHistory()">
+      Clear Order History
+    </button>
+
+  </div>
+</div>
+
+<!-- =================================
+     ADMIN LOGIN
+================================= -->
+
+<div class="admin-overlay" id="admin-login-overlay">
+  <div class="admin-login-box">
+
+    <button class="close-btn admin-close"
+      onclick="closeAdminLogin()">×</button>
+
+    <div class="admin-login-icon">🔐</div>
+
+    <h2>Admin Access</h2>
+    <p>Enter your administrator credentials.</p>
+
+    <form id="admin-login-form">
+      <label for="admin-username">Admin Name</label>
+      <input type="text" id="admin-username"
+        placeholder="Enter admin name" required>
+
+      <label for="admin-password">Password</label>
+      <input type="password" id="admin-password"
+        placeholder="Enter password" required>
+
+      <p class="admin-login-error" id="admin-login-error"></p>
+
+      <button class="btn admin-login-submit" type="submit">
+        Login to Admin Panel
+      </button>
+    </form>
+
+  </div>
+</div>
+
+<!-- =================================
+     ADMIN CONTROL PANEL
+================================= -->
+
+<div class="admin-overlay" id="admin-panel-overlay">
+  <div class="admin-panel">
+
+    <div class="admin-panel-header">
+      <div>
+        <h2>☕ CofTeaHon Admin</h2>
+        <p>Product and inventory management</p>
+      </div>
+
+      <button class="close-btn"
+        onclick="adminLogout()">×</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active"
+        onclick="showAdminPage('dashboard', this)">📊 Dashboard</button>
+
+      <button class="admin-tab"
+        onclick="showAdminPage('products', this)">📦 Products</button>
+
+      <button class="admin-tab"
+        onclick="showAdminPage('stocks', this)">📋 Stocks</button>
+
+      <button class="admin-tab"
+        onclick="showAdminPage('prices', this)">💰 Price History</button>
+
+      <button class="admin-tab"
+        onclick="showAdminPage('activity', this)">📝 Activity</button>
+
+      <button class="admin-tab"
+        onclick="showAdminPage('reports', this)">📈 Reports</button>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- DASHBOARD -->
+      <div class="admin-page active" id="admin-dashboard">
+        <h2>Dashboard Overview</h2>
+
+        <div class="admin-stats">
+          <div class="admin-stat">
+            <span>📦</span>
+            <h3 id="admin-total-products">0</h3>
+            <p>Total Products</p>
+          </div>
+
+          <div class="admin-stat">
+            <span>📋</span>
+            <h3 id="admin-total-stock">0</h3>
+            <p>Stock Units</p>
+          </div>
+
+          <div class="admin-stat">
+            <span>💰</span>
+            <h3 id="admin-inventory-value">₱0.00</h3>
+            <p>Inventory Value</p>
+          </div>
+
+          <div class="admin-stat warning">
+            <span>⚠️</span>
+            <h3 id="admin-low-stock-count">0</h3>
+            <p>Low Stock Products</p>
+          </div>
+        </div>
+
+        <div class="admin-section-card">
+          <h3>⚠️ Low Stock Alerts</h3>
+          <div id="admin-low-stock-list"></div>
+        </div>
+
+        <div class="admin-section-card">
+          <h3>📝 Recent Activity</h3>
+          <div id="admin-recent-activity"></div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="admin-page" id="admin-products">
+        <h2>Product Management</h2>
+
+        <div class="admin-section-card">
+          <h3 id="product-form-title">➕ Add New Product</h3>
+
+          <form id="admin-product-form">
+            <input type="hidden" id="edit-product-id">
+
+            <div class="admin-form-grid">
+              <div>
+                <label>Product Name</label>
+                <input id="admin-product-name"
+                  placeholder="Product name" required>
+              </div>
+
+              <div>
+                <label>Category</label>
+                <select id="admin-product-category" required>
+                  <option value="Coffee">Coffee</option>
+                  <option value="Tea">Tea</option>
+                  <option value="Bread">Bread</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Price (₱)</label>
+                <input id="admin-product-price"
+                  type="number" min="0" step="0.01" required>
+              </div>
+
+              <div>
+                <label>Stock Quantity</label>
+                <input id="admin-product-stock"
+                  type="number" min="0" step="1" required>
+              </div>
+
+              <div>
+                <label>Low Stock Warning Level</label>
+                <input id="admin-product-alert"
+                  type="number" min="0" step="1" value="5" required>
+              </div>
+
+              <div>
+                <label>Image URL or Unsplash Image Code</label>
+                <input id="admin-product-image"
+                  placeholder="photo-... or https://...">
+              </div>
+            </div>
+
+            <div>
+              <label>Description</label>
+              <textarea id="admin-product-description"
+                placeholder="Product description"></textarea>
+            </div>
+
+            <div class="admin-form-actions">
+              <button class="btn" type="submit" id="save-product-button">
+                Save Product
+              </button>
+
+              <button class="admin-secondary-button"
+                type="button" onclick="resetProductForm()">
+                Clear Form
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-section-card">
+          <h3>All Products</h3>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STOCKS -->
+      <div class="admin-page" id="admin-stocks">
+        <h2>Inventory & Stock Management</h2>
+
+        <div class="admin-section-card">
+          <h3>Adjust Stock</h3>
+
+          <form id="stock-adjustment-form">
+            <div class="admin-form-grid">
+              <div>
+                <label>Select Product</label>
+                <select id="stock-product-select" required></select>
+              </div>
+
+              <div>
+                <label>Adjustment</label>
+                <select id="stock-adjustment-type">
+                  <option value="add">➕ Add Stock</option>
+                  <option value="subtract">➖ Deduct Stock</option>
+                  <option value="set">🔄 Set Stock Quantity</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Quantity</label>
+                <input id="stock-adjustment-quantity"
+                  type="number" min="0" step="1" required>
+              </div>
+
+              <div>
+                <label>Reason</label>
+                <input id="stock-adjustment-reason"
+                  placeholder="Restock, damaged, correction..." required>
+              </div>
+            </div>
+
+            <button class="btn" type="submit">
+              Update Stock
+            </button>
+          </form>
+        </div>
+
+        <div class="admin-section-card">
+          <h3>Current Inventory</h3>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Alert Level</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-stock-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRICE HISTORY -->
+      <div class="admin-page" id="admin-prices">
+        <h2>Price Change History</h2>
+
+        <div class="admin-section-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Product</th>
+                  <th>Old Price</th>
+                  <th>New Price</th>
+                  <th>Changed By</th>
+                </tr>
+              </thead>
+              <tbody id="admin-price-history-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="admin-page" id="admin-activity">
+        <h2>Activity History</h2>
+
+        <div class="admin-section-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Activity</th>
+                  <th>Details</th>
+                  <th>Admin</th>
+                </tr>
+              </thead>
+              <tbody id="admin-activity-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORTS -->
+      <div class="admin-page" id="admin-reports">
+        <h2>Inventory Reports</h2>
+
+        <div class="admin-stats">
+          <div class="admin-stat">
+            <span>☕</span>
+            <h3 id="report-coffee-count">0</h3>
+            <p>Coffee Products</p>
+          </div>
+
+          <div class="admin-stat">
+            <span>🍵</span>
+            <h3 id="report-tea-count">0</h3>
+            <p>Tea Products</p>
+          </div>
+
+          <div class="admin-stat">
+            <span>🥐</span>
+            <h3 id="report-bread-count">0</h3>
+            <p>Bread Products</p>
+          </div>
+        </div>
+
+        <div class="admin-section-card">
+          <h3>Inventory Summary</h3>
+          <div id="admin-report-summary"></div>
+
+          <button class="btn report-export-button"
+            onclick="exportInventoryCSV()">
+            📥 Export Inventory CSV
+          </button>
+        </div>
+
+        <div class="admin-section-card">
+          <h3>Sales Summary</h3>
+          <div id="admin-sales-report"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="admin-panel-footer">
+      <span>Logged in as <strong>COFTEAHON</strong></span>
+      <button class="admin-logout-button" onclick="adminLogout()">
+        🚪 Logout
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
